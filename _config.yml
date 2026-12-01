@@ -24,7 +24,8 @@ navbar-links:
   #Art: "art-gallery"
   Art: "art-gallery-new"
   #Blog: "blog-home"
-  SUTD Projects: "sutd-projects"
+  SUTD Projects: 
+    - Engineering: "engineering-projects"
 
 
 collections:
