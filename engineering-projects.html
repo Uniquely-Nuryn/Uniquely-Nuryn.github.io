@@ -33,6 +33,8 @@ I have written short blog posts for these projects, where I briefly share about 
         <div class="publinks"> <!-- project links-->
           {% if pub.slug == "capstone" %}
             <a href="/projects/{{ pub.slug}}.pdf"><i class = "far fa-file-pdf"></i> Project Poster</a>
+          {% elsif pub.slug == "entre" %}
+            <a href ="/projects/{{ pub.slug}}.pdf"><i class = "far fa-file-pdf"></i> Project Slides</a>
           {% else %}
             <a href="/projects/{{ pub.slug}}.pdf"><i class = "far fa-file-pdf"></i> Project Report</a>
           {% endif %}
