@@ -17,27 +17,31 @@ I have written short blog posts for these projects, where I briefly share about 
 <div class="container">
   {% for pub in publications %}
     <div class="row mb-4">
-      <div class="col-md-4 mb-3 mb-md-0">
-      <!-- <div class="pubteaser" style ="margin-right: 15px"> -->
+      <div class="col-md-4 mb-3 mb-md-0"> <!-- project image column --->
       <a href="{{pub.url}}">
         <img src="/assets/img/{{ pub.slug }}_small.png" class="img-fluid" style ="width: 100%; aspect-ratio: 4 / 3; object-fit:cover; border: 1px solid grey;" alt="{{pub.slug}} publication teaser"/>
       </a>
       </div>
 
-      <div class="col-md-8">
+      <div class="col-md-8"> <!--project description column-->
         <div class="pubtitle h4 fw-bold">{{ pub.title }}</div>
         <div class="pubinfo small text-muted mb-2">{{ pub.subject }}, {{ pub.year}}</div>
         <div class="pubdesc">
           <div class="pubinfo small text-muted mb-2">{{ pub.description }}</div>
+        </div>
+    
+        <div class="publinks"> <!-- project links-->
+          {% if pub.slug == "capstone" %}
+            <a href="/projects/{{ pub.slug}}.pdf"><i class = "far fa-file-pdf"></i> Project Poster</a>
+          {% else %}
+            <a href="/projects/{{ pub.slug}}.pdf"><i class = "far fa-file-pdf"></i> Project Report</a>
+          {% endif %}
+          &nbsp;&nbsp;
+          <a href ="{{pub.url}}"><i class = "fas fa-arrow-right"></i> Project Page</a> 
+        </div>
       </div>
-
-      <div class="publinks">
-          <a href="/projects/{{ pub.slug}}.pdf"><i class="far fa-file-pdf"></i> Project Report</a>&nbsp;&nbsp;
-          <a href="{{pub.url}}"><i class="fas fa-arrow-right"></i> Project Page</a>
-      </div>
-
     </div>
+  {% endfor %}
+  
 </div>
 
-  {% endfor %}
-</div>
